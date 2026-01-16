@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  traefik:
+    image: traefik:v2.10
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - jupyter-hub-net
+
+  hub:
+    image: hub-cima
+    container_name: hub
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.hub.rule=Host(`localhost`) && PathPrefix(`/ppp`)"
+      - "traefik.http.routers.hub.entrypoints=web"
+      - "traefik.http.services.hub.loadbalancer.server.port=8000"
+      - "traefik.http.routers.hub.middlewares=hub-strip"
+      - "traefik.http.middlewares.hub-strip.stripprefix.prefixes=/ppp"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - jupyter-hub-net
+    # Add volumes and environment as needed
+
+networks:
+  jupyter-hub-net:
+    driver: bridge
