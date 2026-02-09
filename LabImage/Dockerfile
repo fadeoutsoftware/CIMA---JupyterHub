@@ -127,6 +127,7 @@ RUN ./setup_fp_system_app_hmc.sh ${LIBS_SYSTEM_DIR} ${SYSTEM_ENV_FILE} ${PACKAGE
 
 FROM quay.io/jupyter/minimal-notebook:ubuntu-24.04
 
+USER root
 
 ENV PYTHONPATH=""
 
@@ -177,7 +178,7 @@ RUN apt-get update && apt-get install -y \
 	tzdata \
 	openjdk-8-jdk \
 	bash-completion \ 
-    python3 python3-dev python3-pip python3.10-venv\
+    python3 python3-dev python3-pip python3.12-venv\
     git build-essential curl nano wget unzip \
 	grass grass-dev grass-doc \
     gdal-bin python3-gdal \
@@ -302,7 +303,8 @@ ENV PYTHONPATH=/home/continuumuser/workdir/sources/libraries:${PYTHONPATH}
 # ----------------------------------------
 #EXPOSE 8888
 COPY launcher.sh /home/continuumuser
-
+# Back to lab default user
+USER 1001
 # Copy config 
 #COPY ./jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py 
 
