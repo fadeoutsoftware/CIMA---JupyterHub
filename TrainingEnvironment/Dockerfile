@@ -125,7 +125,7 @@ RUN ./setup_fp_system_app_hmc.sh ${LIBS_SYSTEM_DIR} ${SYSTEM_ENV_FILE} ${PACKAGE
 # -----------------------------------------------------------------
 # Runtime stage
 
-FROM quay.io/jupyterhub/jupyterhub:5.2.1
+FROM quay.io/jupyter/minimal-notebook:ubuntu-24.04
 
 
 ENV PYTHONPATH=""
@@ -304,16 +304,15 @@ ENV PYTHONPATH=/home/continuumuser/workdir/sources/libraries:${PYTHONPATH}
 COPY launcher.sh /home/continuumuser
 
 # Copy config 
-COPY ./jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py 
+#COPY ./jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py 
 
 # Install dockerspawner, nativeauthenticator
-RUN python3 -m pip install --no-cache-dir \
-    dockerspawner \
-    jupyterhub-nativeauthenticator \
-    notebook 
+# RUN python3 -m pip install --no-cache-dir \
+#     dockerspawner \
+#     jupyterhub-nativeauthenticator \
+#     notebook 
 
-RUN useradd -m continuumuser
+#RUN useradd -m continuumuser
 
-RUN echo "continuumuser:aaa" | chpasswd
+#RUN echo "continuumuser:aaa" | chpasswd
 
-CMD ["jupyterhub", "-f", "/srv/jupyterhub/jupyterhub_config.py"]
