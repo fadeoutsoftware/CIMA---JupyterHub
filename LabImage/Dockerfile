@@ -90,11 +90,12 @@ SHELL ["/bin/bash", "-c"]
 # TODO check if HMC is the right one
 
 # TODO check branches, always replaced with master
-
+# TODO Remove, used just to force cache invalidation by passing an unused argument
+ARG CACHEBUST=1
 # -----------------------------------------------------------------
 # INSTALL - DOCKER SYSTEM LIBRARIES
 # clone library from github repository
-RUN git clone https://github.com/c-hydro/fp-system-library.git --branch main --single-branch /tmp/libs_system/
+RUN git clone https://github.com/c-hydro/fp-system-library.git --branch mmenapace-patch-Zlib --single-branch /tmp/libs_system/
 # copy files from tmp to container folder(s)
 RUN cp -r /tmp/libs_system/. ${LIBS_INSTALLER_DIR} 
 # start installer script for system libraries
@@ -108,6 +109,9 @@ RUN ./setup_fp_system_library_hmc.sh ${LIBS_SYSTEM_DIR} ${SYSTEM_ENV_FILE}
 # INSTALL - DOCKER SYSTEM APPS
 # clone library from github repository
 RUN git clone https://github.com/c-hydro/fp-system-app.git --branch main --single-branch /tmp/app_system/
+# Checkout specific version 
+#RUN git checkout f0196e7a76573fe7d4c200e2ed62be0ec6a74090
+
 # copy files from tmp to container folder(s)
 RUN cp -rf /tmp/app_system/. ${LIBS_INSTALLER_DIR} 
 
