@@ -13,5 +13,4 @@ cd /home/continuumuser/workdir
 #      --port=8888 \
 #      --no-browser \
 #      --NotebookApp.token='' \
-#      --NotebookApp.notebook_dir=/home/continuumuser/workdir \
-#      --f "/srv/jupyterhub/jupyterhub_config.py"
+#      --NotebookApp.notebook_dir=/home/continuumuser/workdir

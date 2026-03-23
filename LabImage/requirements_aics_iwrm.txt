@@ -19,6 +19,7 @@ fiona
 pyproj
 notebook
 jupyterlab
+jupyterhub==5.2.1
 jupyter_core
 jupyter_client
 folium
