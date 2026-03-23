@@ -8,9 +8,10 @@ export PYTHONPATH="${PYTHONPATH}:/app/shybox"
 
 cd /home/continuumuser/workdir
 
-jupyter notebook \
-     --ip=0.0.0.0 \
-     --port=8888 \
-     --no-browser \
-     --NotebookApp.token='' \
-     --NotebookApp.notebook_dir=/home/continuumuser/workdir
+# jupyter notebook \
+#      --ip=0.0.0.0 \
+#      --port=8888 \
+#      --no-browser \
+#      --NotebookApp.token='' \
+#      --NotebookApp.notebook_dir=/home/continuumuser/workdir \
+#      --f "/srv/jupyterhub/jupyterhub_config.py"

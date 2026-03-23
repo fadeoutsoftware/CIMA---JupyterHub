@@ -9,6 +9,4 @@ chmod +x launcher.sh
 chmod +x requirements.sh
 chmod +x venvSetup.sh
 
-docker build --no-cache --progress=plain -t continuum-eth . 
-
-docker save continuum-eth  -o continuum-eth.tar
+docker build --progress=plain -t lab_image .

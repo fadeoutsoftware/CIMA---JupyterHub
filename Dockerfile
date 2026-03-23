@@ -10,8 +10,8 @@ RUN python3 -m pip install --no-cache-dir \
     jupyterhub-nativeauthenticator \
     notebook 
 
-RUN useradd -m aaa
+RUN useradd -m continuumuser
 
-RUN echo "aaa:aaa" | chpasswd
+RUN echo "continuumuser:aaa" | chpasswd
 
 CMD ["jupyterhub", "-f", "/srv/jupyterhub/jupyterhub_config.py"]

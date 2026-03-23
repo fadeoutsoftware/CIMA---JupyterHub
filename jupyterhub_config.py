@@ -1,11 +1,14 @@
+import os
+
 # Configuration file for jupyterhub.
 
 c = get_config()  #noqa
 
 c.Authenticator.allow_all = True
 c.JupyterHub.spawner_class = 'dockerspawner.DockerSpawner'
-c.DockerSpawner.image = 'quay.io/jupyter/minimal-notebook:ubuntu-24.04'
+c.DockerSpawner.image = 'lab_image'
 c.DockerSpawner.start_timeout = 600
+c.Spawner.http_timeout=600
 
 
 c.DockerSpawner.use_internal_ip = True
@@ -13,6 +16,13 @@ c.DockerSpawner.network_name = 'jupyter-hub-net'
 #c.JupyterHub.bind_url = 'http://192.168.0.2:8000'
 c.JupyterHub.hub_ip = '10.0.1.4'
 c.JupyterHub.hub_port = 54321
+# Volumes 
+#notebook_dir = os.environ.get('DOCKER_NOTEBOOK_DIR')
+#c.DockerSpawner.notebook_dir = notebook_dir
+#c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': notebook_dir }
+#c.DockerSpawner.mounts = [
+#  {'source': '/jupyterhub-user-{username}', 'target': notebook_dir, 'type': 'bind'}
+#]
 
 #------------------------------------------------------------------------------
 # Application(SingletonConfigurable) configuration

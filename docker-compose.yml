@@ -15,7 +15,7 @@ services:
       - jupyter-hub-net
 
   hub:
-    image: hub-cima
+    image: hub-cima:latest
     container_name: hub
     labels:
       - "traefik.enable=true"

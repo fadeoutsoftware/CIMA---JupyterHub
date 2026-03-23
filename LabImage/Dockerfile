@@ -133,6 +133,11 @@ FROM quay.io/jupyter/minimal-notebook:ubuntu-24.04
 
 USER root
 
+ARG JUPYTERHUB_VERSION=5.2.1
+RUN pip3 install --no-cache \
+    jupyterhub==$JUPYTERHUB_VERSION
+
+
 ENV PYTHONPATH=""
 
 # Setting required environment variables  [TODO check if needed in multi-layer build]
@@ -290,33 +295,44 @@ RUN grass --text /home/continuumuser/grassdata/WGS84/PERMANENT \
  && grass --text /home/continuumuser/grassdata/WGS84/PERMANENT \
       --exec g.extension extension=r.accumulate   operation=add prefix=$GRASS_ADDON_BASE --quiet
 
+
+RUN python3 -m pip install --no-cache-dir \
+     'jupyterhub==5.2.1'
+
 # ----------------------------------------
 # 6) Switch back to non-root
 # ----------------------------------------
 USER continuumuser
+ENV HOME=/home/continuumuser
 
 # ----------------------------------------
 # 7) Set up your workspace and PYTHONPATH
 # ----------------------------------------
 WORKDIR /home/continuumuser/workdir
 ENV PYTHONPATH=/home/continuumuser/workdir/sources/libraries:${PYTHONPATH}
+ENV PYTHONPATH="${PYTHONPATH}:/app/shybox"
+ENV DOCKER_NOTEBOOK_DIR="/home/continuumuser/workdir"
 
+# Copy workspace content into /home/continuumuser
+COPY workspace/. /home/continuumuser/workdir/
 
 # ----------------------------------------
 # 8) Expose Jupyter port & default command
 # ----------------------------------------
-#EXPOSE 8888
+EXPOSE 8888
 COPY launcher.sh /home/continuumuser
+RUN source /app/shybox/.venv/bin/activate
+##ENTRYPOINT ["/home/continuumuser/launcher.sh"]
 # Back to lab default user
-USER 1001
+#USER 1001
 # Copy config 
 #COPY ./jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py 
 
+# create a user, since we don't want to run as root
+
+#CMD ["jupyterhub-singleuser"]
 # Install dockerspawner, nativeauthenticator
-# RUN python3 -m pip install --no-cache-dir \
-#     dockerspawner \
-#     jupyterhub-nativeauthenticator \
-#     notebook 
+
 
 #RUN useradd -m continuumuser
 
