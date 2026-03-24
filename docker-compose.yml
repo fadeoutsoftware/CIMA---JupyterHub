@@ -19,11 +19,11 @@ services:
     container_name: hub
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.hub.rule=Host(`localhost`) && PathPrefix(`/ppp`)"
+      - "traefik.http.routers.hub.rule=Host(`localhost`) && PathPrefix(`/cima-hub`)"
       - "traefik.http.routers.hub.entrypoints=web"
       - "traefik.http.services.hub.loadbalancer.server.port=8000"
       - "traefik.http.routers.hub.middlewares=hub-strip"
-      - "traefik.http.middlewares.hub-strip.stripprefix.prefixes=/ppp"
+      - "traefik.http.middlewares.hub-strip.stripprefix.prefixes=/cima-hub"
     ports:
       - "8000:8000"
     restart: unless-stopped
