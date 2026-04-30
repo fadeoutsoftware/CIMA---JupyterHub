@@ -1,0 +1,1 @@
+Stub, kept only for reference
