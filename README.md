@@ -16,19 +16,24 @@ The project has 2 main artifacts and relative directories:
 ## Config & Setup
 To make the HUB reachable an IP (or host) must be assigned to it. 
 In the example we laveraged on a docker network created for the tests by using the following command:
-> docker network create --subnet=10.0.0.0/16 jupyter-hub-net
+> docker network create --subnet=10.0.0.0/16 jupyter-hub-net 
+
 This can be done by editing the file in \[PROJECT_ROOT/HubImage/jupyterhub_config.py\]
-### Crucial point in config !
-> c.JupyterHub.hub_ip = '10.0.1.4'
+### Crucial point in config
+> c.JupyterHub.hub_ip = '10.0.1.4' 
+
 > c.JupyterHub.hub_port = 54321
 
 
 ## Build & Run 
-Execute \[PROJECT_ROOT/LabImage/build.sh\] to create and tag the continuum user image
-Execute \[PROJECT_ROOT/HubImage/build.sh\] to create the Hub image
-Execute \[PROJECT_ROOT/HubImage/run.sh\] to launch the project.
+Execute \[PROJECT_ROOT/LabImage/build.sh\] to create and tag the continuum user image. 
+
+Execute \[PROJECT_ROOT/HubImage/build.sh\] to create the Hub image.
+
+Execute \[PROJECT_ROOT/HubImage/run.sh\] to launch the project. 
+
 Connect then to localhost:8000 to launch a docjer instance of the Lab.
-Note the credentials are temporary and should handled in the final environment
+Note: the credentials are temporary and should handled in the final environment.
 
 ## TODOs (for sysadmins)
 - Define Users management policy and implement it [ref](https://jupyterhub.readthedocs.io/en/stable/tutorial/getting-started/authenticators-users-basics.html)
