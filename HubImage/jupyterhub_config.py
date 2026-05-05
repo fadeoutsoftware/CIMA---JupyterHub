@@ -702,7 +702,7 @@ c.JupyterHub.hub_port = 54321
 #          This is the only port through which JupyterHub
 #          should be accessed by users.
 #  Default: 8000
-# c.JupyterHub.port = 8000
+c.JupyterHub.port = 80
 
 ## DEPRECATED since version 0.8 : Use ConfigurableHTTPProxy.api_url
 #  Default: ''
