@@ -112,11 +112,14 @@ RUN git clone https://github.com/c-hydro/fp-system-app.git --branch main --singl
 # Checkout specific version 
 #RUN git checkout f0196e7a76573fe7d4c200e2ed62be0ec6a74090
 
+
 # copy files from tmp to container folder(s)
 RUN cp -rf /tmp/app_system/. ${LIBS_INSTALLER_DIR} 
 
 # start installer script for hmc libraries
 WORKDIR ${LIBS_INSTALLER_DIR}
+RUN git stash
+RUN git checkout d14f605480c4d8e9a4142364a601c996ac0b8152
 RUN pwd
 RUN ./setup_fp_system_app_hmc.sh ${LIBS_SYSTEM_DIR} ${SYSTEM_ENV_FILE} ${PACKAGE_HMC_DIR}
 
