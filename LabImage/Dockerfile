@@ -117,6 +117,8 @@ RUN cp -rf /tmp/app_system/. ${LIBS_INSTALLER_DIR}
 
 # start installer script for hmc libraries
 WORKDIR ${LIBS_INSTALLER_DIR}
+RUN git stash
+RUN git checkout d14f605480c4d8e9a4142364a601c996ac0b8152
 RUN pwd
 RUN ./setup_fp_system_app_hmc.sh ${LIBS_SYSTEM_DIR} ${SYSTEM_ENV_FILE} ${PACKAGE_HMC_DIR}
 
