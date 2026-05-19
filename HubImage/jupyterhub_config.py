@@ -4,7 +4,7 @@ import os
 
 c = get_config()  #noqa
 
-c.Authenticator.allow_all = True
+c.Authenticator.allow_all = False
 c.JupyterHub.spawner_class = 'dockerspawner.DockerSpawner'
 c.DockerSpawner.image = 'lab_image'
 c.DockerSpawner.start_timeout = 600
@@ -18,11 +18,26 @@ c.JupyterHub.hub_ip = '10.0.1.4'
 c.JupyterHub.hub_port = 54321
 # Volumes 
 #notebook_dir = os.environ.get('DOCKER_NOTEBOOK_DIR')
-#c.DockerSpawner.notebook_dir = notebook_dir
-#c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': notebook_dir }
+#c.DockerSpawner.notebook_dir = "/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/CIMA - JupyterHub/LabImage/workspace"
+c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': "/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/CIMA - JupyterHub/LabImage/workspace" }
 #c.DockerSpawner.mounts = [
 #  {'source': '/jupyterhub-user-{username}', 'target': notebook_dir, 'type': 'bind'}
 #]
+
+# Add the username to the allowed list
+## Username with capital letters are converted to lowercase (unix style)
+c.Authenticator.allowed_users = {'admin'}
+
+# Grant that user admin privileges
+c.Authenticator.admin_users = {'admin'}
+
+c.JupyterHub.authenticator_class = 'nativeauthenticator.NativeAuthenticator'
+# Allow users to sign up via a /signup link
+c.NativeAuthenticator.open_signup = True
+
+# Optional: Require admin approval before they can spawn a container
+c.NativeAuthenticator.enable_signup_approval = True
+c.Authenticator.auto_login = False
 
 #------------------------------------------------------------------------------
 # Application(SingletonConfigurable) configuration
@@ -198,6 +213,8 @@ c.JupyterHub.hub_port = 54321
 #    - pam: jupyterhub.auth.PAMAuthenticator
 #  Default: 'jupyterhub.auth.PAMAuthenticator'
 # c.JupyterHub.authenticator_class = 'jupyterhub.auth.PAMAuthenticator'
+
+
 
 ## The base URL of the entire application.
 #  
@@ -1196,7 +1213,7 @@ c.JupyterHub.port = 80
 #      To preserve pre-5.0 behavior,
 #      set `allow_all = True` if you have no other allow configuration.
 #  Default: False
-c.Authenticator.allow_all = True
+#c.Authenticator.allow_all = True
 
 ## Allow existing users to login.
 #  
