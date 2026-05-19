@@ -4,7 +4,9 @@ import os
 
 c = get_config()  #noqa
 
-c.Authenticator.allow_all = False
+#allows every user to login after admin authorization, if false the user must be authorized and added by the admin in the dashboard 
+c.Authenticator.allow_all = True
+
 c.JupyterHub.spawner_class = 'dockerspawner.DockerSpawner'
 c.DockerSpawner.image = 'lab_image'
 c.DockerSpawner.start_timeout = 600
@@ -26,17 +28,19 @@ c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': "/mnt/c/Users/m.menapa
 
 # Add the username to the allowed list
 ## Username with capital letters are converted to lowercase (unix style)
-c.Authenticator.allowed_users = {'admin'}
+#c.Authenticator.allowed_users = {'admin'}
 
 # Grant that user admin privileges
 c.Authenticator.admin_users = {'admin'}
-
+c.NativeAuthenticator.enable_signup = True
 c.JupyterHub.authenticator_class = 'nativeauthenticator.NativeAuthenticator'
 # Allow users to sign up via a /signup link
-c.NativeAuthenticator.open_signup = True
+c.NativeAuthenticator.open_signup = False
+
+c.NativeAuthenticator.check_common_names = True
 
 # Optional: Require admin approval before they can spawn a container
-c.NativeAuthenticator.enable_signup_approval = True
+#c.NativeAuthenticator.enable_signup_approval = True
 c.Authenticator.auto_login = False
 
 #------------------------------------------------------------------------------
