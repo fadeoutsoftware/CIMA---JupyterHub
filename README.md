@@ -41,7 +41,9 @@ Execute \[PROJECT_ROOT/HubImage/run.sh\] to launch the project.
 Connect then to localhost:8000 to launch a docjer instance of the Lab.
 Note: the credentials are temporary and should handled in the final environment.
 
-## TODOs (for sysadmins)
+## Users management policy
 - Define Users management policy and implement it [ref](https://jupyterhub.readthedocs.io/en/stable/tutorial/getting-started/authenticators-users-basics.html)
+
+## Project resources management
 - Define project resource management (data for the trainings): ATM the resources are copied directly in the resulting image.
 
