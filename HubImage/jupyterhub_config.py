@@ -20,8 +20,21 @@ c.JupyterHub.hub_ip = '10.0.1.4'
 c.JupyterHub.hub_port = 54321
 # Volumes 
 #notebook_dir = os.environ.get('DOCKER_NOTEBOOK_DIR')
-#c.DockerSpawner.notebook_dir = "/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/CIMA - JupyterHub/LabImage/workspace"
-c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': "/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/CIMA - JupyterHub/LabImage/workspace" }
+c.DockerSpawner.notebook_dir = "/home/continuumuser/workdir"
+c.DockerSpawner.volumes = { 
+    
+    '/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/userws/jupyterhub-user-{username}': {
+        "bind" : "/home/continuumuser/workdir/output" ,
+        "mode" : "rw"
+    }
+    ,
+    '/mnt/c/Users/m.menapace.FADEOUT/Documents/Fadeout/Projects/CIMA - ARTS - Etiopia/CIMA - JupyterHub/LabImage/workspace': {
+        "bind" : "/home/continuumuser/workdir/input" ,
+        "mode" : "ro"
+    }
+    
+    
+    }
 #c.DockerSpawner.mounts = [
 #  {'source': '/jupyterhub-user-{username}', 'target': notebook_dir, 'type': 'bind'}
 #]

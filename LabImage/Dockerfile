@@ -303,7 +303,7 @@ ENV PYTHONPATH=/home/continuumuser/workdir/sources/libraries:${PYTHONPATH}
 ENV PYTHONPATH="${PYTHONPATH}:/app/shybox"
 ENV DOCKER_NOTEBOOK_DIR="/home/continuumuser/workdir"
 # Copy workspace content into /home/continuumuser
-COPY workspace/. /home/continuumuser/workdir/
+#COPY workspace/. /home/continuumuser/workdir/ -> Removed because of mount ! 
 # ----------------------------------------
 # 8) Expose Jupyter port & default command
 # ----------------------------------------
