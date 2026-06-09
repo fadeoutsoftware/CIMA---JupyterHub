@@ -6,9 +6,6 @@ RUN python3 -m pip install --no-cache-dir \
     jupyterhub-nativeauthenticator \
     notebook 
 
-#RUN useradd -m admin
-
-#RUN echo "admin:aaa" | chpasswd
 
 # Copy config 
 COPY ./jupyterhub_config.py /srv/jupyterhub/jupyterhub_config.py 
