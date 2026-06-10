@@ -10,6 +10,7 @@ computational resource management.
 
 ## Project organization
 The project has 2 main artifacts and relative directories: 
+ 
  - HubImage
 
  This folder contains the assets required to create and configure the Jupyterhub configuration.
@@ -42,8 +43,15 @@ Connect then to localhost:8000 to launch a docjer instance of the Lab.
 Note: the credentials are temporary and should handled in the final environment.
 
 ## Users management policy
-- Define Users management policy and implement it [ref](https://jupyterhub.readthedocs.io/en/stable/tutorial/getting-started/authenticators-users-basics.html)
+- Reference for Users management policy can be found [here](https://jupyterhub.readthedocs.io/en/stable/tutorial/getting-started/authenticators-users-basics.html)
+- The current setup generates a new administrator user setup on c.Authenticator.admin_users = {'admin'} section of the jupyter hub config.
+- At first startup of the the Hub server aministrator MUST register with the selected username, choosing a password. This user will be automatically authorized and 
+will be the administrator of the Hub.
+- New users can now register and only the administration. by accessing the autorization panel, can enable their accont.
+- The authorization management panel can be found at [BASE_URL]/hub/authorize 
+- Note that this panel is not reachable by clicking on any part of the Hub interface: please use the Url specified above.
 
 ## Project resources management
-- Define project resource management (data for the trainings): ATM the resources are copied directly in the resulting image.
-
+- The current setup mount a commmon volume for input data in read only and an output directory for each user.
+The reference directory is from a local environment used during development (on my machine NDR :) )
+Please swap with the final directory on the server: a rebuild is required to appply new setup.
